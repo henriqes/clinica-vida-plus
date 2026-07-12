@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-dark" th:fragment="navbar">
+
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" th:href="@{/}">
+            <i class="bi bi-heart-pulse-fill"></i>
+            Clínica Vida+
+        </a>
+
+        <div class="d-flex align-items-center">
+
+            <!-- MENU HAMBÚRGUER -->
+            <div class="dropdown me-3">
+
+                <button class="btn btn-outline-light border-0"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
+
+                    <i class="bi bi-list fs-4"></i>
+
+                </button>
+
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <a class="dropdown-item" th:href="@{/pacientes}">
+                            <i class="bi bi-people-fill me-2"></i>
+                            Pacientes
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" th:href="@{/medicos}">
+                            <i class="bi bi-person-badge-fill me-2"></i>
+                            Médicos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" th:href="@{/medicamentos}">
+                            <i class="bi bi-capsule-pill me-2"></i>
+                            Medicamentos
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" th:href="@{/consultas}">
+                            <i class="bi bi-calendar-check-fill me-2"></i>
+                            Consultas
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- ÁREA MÉDICA -->
+            <a class="btn btn-outline-light"
+               th:href="@{/medicos/login}">
+
+                <i class="bi bi-person-circle"></i>
+
+                Área do Médico
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>

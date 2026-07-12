@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Cadastrar Prontuário | Clínica Vida+</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+      rel="stylesheet">
+	  
+<link rel="stylesheet" th:href="@{/css/style.css}">	
+
+</head>
+
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>	
+
+<div class="container mt-5">
+
+
+    <h2 class="mb-4">
+
+        Cadastro de Prontuário
+
+    </h2>
+
+
+
+    <div class="card shadow-sm">
+
+
+        <div class="card-body">
+
+
+
+            <h5>
+
+                Consulta
+
+            </h5>
+
+
+            <hr>
+
+
+            <p>
+
+                <strong>Paciente:</strong>
+
+                <span th:text="${consulta.paciente.nome}">
+                </span>
+
+            </p>
+
+
+            <p>
+
+                <strong>Data:</strong>
+
+                <span th:text="${#temporals.format(
+                    consulta.dataHora,
+                    'dd/MM/yyyy HH:mm'
+                )}">
+                </span>
+
+            </p>
+
+
+
+
+            <form th:action="@{/prontuarios/salvar}"
+                  th:object="${prontuario}"
+                  method="post">
+
+
+
+                <!-- Guarda o código da consulta -->
+
+                <input type="hidden"
+                       th:field="*{consulta.codigo}">
+
+
+
+                <div class="mb-3">
+
+
+                    <label class="form-label">
+
+                        Descrição
+
+                    </label>
+
+
+                    <textarea class="form-control"
+                              rows="5"
+                              th:field="*{descricao}"
+                              placeholder="Descreva o atendimento realizado...">
+                    </textarea>
+
+
+                </div>
+
+
+
+
+                <div class="mb-3">
+
+
+                    <label class="form-label">
+
+                        Observação
+
+                    </label>
+
+
+                    <textarea class="form-control"
+                              rows="3"
+                              th:field="*{observacao}"
+                              placeholder="Observações adicionais">
+                    </textarea>
+
+
+                </div>
+
+
+
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+
+                    <i class="bi bi-check-circle"></i>
+
+                    Salvar Prontuário
+
+
+                </button>
+
+
+
+
+                <a th:href="@{/consultas/{id}(id=${consulta.codigo})}"
+                   class="btn btn-secondary">
+
+
+                    Voltar
+
+
+                </a>
+
+
+
+            </form>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+
+</html>

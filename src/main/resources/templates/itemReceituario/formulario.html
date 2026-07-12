@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Novo Medicamento | Clínica Vida+</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+		  
+	<link rel="stylesheet"
+		  th:href="@{/css/style.css}">			  
+		  
+
+</head>
+
+<body>
+	
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+	
+<div th:replace="~{fragments/navbar :: navbar}"></div>	
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+
+        <i class="bi bi-capsule"></i>
+
+        Adicionar Medicamento
+
+    </h2>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form th:action="@{/itens-receituario/salvar}"
+                  th:object="${itemReceituario}"
+                  method="post">
+
+
+                <!-- Código do Receituário -->
+                <input type="hidden"
+                       th:field="*{receituario.codigo}">
+
+
+                <!-- Medicamento -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Medicamento
+
+                    </label>
+
+                    <select class="form-select"
+                            th:field="*{medicamento.codigo}"
+                            required>
+
+                        <option value="">
+                            Selecione...
+                        </option>
+
+                        <option
+                                th:each="med : ${medicamentos}"
+                                th:value="${med.codigo}"
+                                th:text="${med.nome}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Dosagem -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Dosagem
+
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{dosagem}"
+                           required>
+
+                </div>
+
+
+                <!-- Intervalo -->
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Intervalo entre doses (horas)
+
+                    </label>
+
+                    <input type="number"
+                           class="form-control"
+                           th:field="*{intervaloEntreDoses}"
+                           required>
+
+                </div>
+
+
+                <!-- Observação -->
+                <div class="mb-4">
+
+                    <label class="form-label">
+
+                        Observação
+
+                    </label>
+
+                    <textarea class="form-control"
+                              rows="4"
+                              th:field="*{observacao}">
+                    </textarea>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-success">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    Salvar
+
+                </button>
+
+
+                <a th:href="@{/receituarios/{id}(id=*{receituario.codigo})}"
+                   class="btn btn-secondary">
+
+                    <i class="bi bi-arrow-left"></i>
+
+                    Cancelar
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

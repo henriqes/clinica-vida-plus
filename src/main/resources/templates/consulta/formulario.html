@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Consulta | Clínica Vida+</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+	
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="mb-4">
+
+        <h2 class="fw-bold">
+            Cadastro de Consulta
+        </h2>
+
+        <p class="text-secondary">
+            Preencha os dados da consulta.
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form th:action="@{${consulta.codigo} == null ? '/consultas/salvar' : '/consultas/atualizar'}"
+                  th:object="${consulta}"
+                  method="post">
+
+                <!-- ID oculto -->
+                <input type="hidden" th:field="*{codigo}"/>
+
+                <!-- DATA/HORA -->
+                <div class="mb-3">
+
+                    <label class="form-label">Data e Hora</label>
+
+                    <input type="datetime-local"
+                           class="form-control"
+                           th:field="*{dataHora}"
+                           required>
+
+                </div>
+
+                <!-- DATA VOLTA -->
+                <div class="mb-3">
+
+                    <label class="form-label">Retorno (opcional)</label>
+
+                    <input type="datetime-local"
+                           class="form-control"
+                           th:field="*{dataHoraVolta}">
+
+                </div>
+
+                <!-- PACIENTE -->
+                <div class="mb-3">
+
+                    <label class="form-label">Paciente</label>
+
+                    <select class="form-select"
+                            th:field="*{cpfPaciente}"
+                            required>
+
+                        <option value="">Selecione um paciente</option>
+
+                        <option th:each="p : ${pacientes}"
+                                th:value="${p.cpf}"
+                                th:text="${p.nome}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- MÉDICO -->
+                <div class="mb-3">
+
+                    <label class="form-label">Médico</label>
+
+                    <select class="form-select"
+                            th:field="*{crmMedico}"
+                            required>
+
+                        <option value="">Selecione um médico</option>
+
+                        <option th:each="m : ${medicos}"
+                                th:value="${m.crm}"
+                                th:text="${m.nome + ' - ' + m.especialidade}">
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- OBSERVAÇÃO -->
+                <div class="mb-3">
+
+                    <label class="form-label">Observação</label>
+
+                    <textarea class="form-control"
+                              rows="3"
+                              th:field="*{observacao}">
+                    </textarea>
+
+                </div>
+
+                <!-- BOTÕES -->
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a th:href="@{/consultas}"
+                       class="btn btn-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Salvar
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

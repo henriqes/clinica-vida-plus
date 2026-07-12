@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title th:text="${paciente.cpf == null} ? 'Novo Paciente | Clínica Vida+' : 'Editar Paciente | Clínica Vida+'">
+        Paciente
+    </title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-success text-white">
+
+                    <h3 class="mb-0"
+                        th:text="${paciente.cpf == null} ? 'Novo Paciente' : 'Editar Paciente'">
+                    </h3>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form
+                        th:action="${paciente.cpf == null} ? @{/pacientes/salvar} : @{/pacientes/atualizar}"
+                        th:object="${paciente}"
+                        method="post">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                CPF
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{cpf}"
+                                    placeholder="Digite o CPF"
+                                    required
+                                    th:readonly="${paciente.cpf != null}">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Nome
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{nome}"
+                                    placeholder="Nome completo"
+                                    required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Endereço
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{endereco}"
+                                    placeholder="Rua, número, bairro...">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Contato
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{contato}"
+                                    placeholder="(81) 99999-9999">
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+
+                                Plano de Saúde
+
+                            </label>
+
+                            <input
+                                    type="text"
+                                    class="form-control"
+                                    th:field="*{planoSaude}"
+                                    placeholder="Ex.: Unimed">
+
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+
+                            <a
+                               th:href="@{/pacientes}"
+                               class="btn btn-outline-secondary">
+
+                                <i class="bi bi-arrow-left"></i>
+
+                                Voltar
+
+                            </a>
+
+                            <button
+                                    type="submit"
+                                    class="btn btn-success">
+
+                                <i class="bi bi-floppy-fill"></i>
+
+                                Salvar
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

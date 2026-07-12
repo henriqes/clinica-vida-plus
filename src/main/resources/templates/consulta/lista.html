@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Consultas | Clínica Vida+</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+	
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">Consultas</h2>
+            <p class="text-secondary">Gerenciamento de consultas da clínica.</p>
+
+        </div>
+
+        <a th:href="@{/consultas/novo}" class="btn btn-primary">
+
+            <i class="bi bi-plus-circle"></i>
+            Nova Consulta
+
+        </a>
+
+    </div>
+
+    <!-- ALERTA -->
+    <div th:if="${sucesso}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${sucesso}"></span>
+
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+    </div>
+	
+	<div th:if="${erro}"
+	     class="alert alert-danger alert-dismissible fade show">
+
+	    <span th:text="${erro}"></span>
+
+	    <button type="button"
+	            class="btn-close"
+	            data-bs-dismiss="alert">
+	    </button>
+
+	</div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-primary">
+
+                <tr>
+
+					<th>Data/Hora</th>
+					<th>Paciente</th>
+					<th>Médico</th>
+					<th>Especialidade</th>
+					<th>Retorno</th>
+					<th class="text-center">Ações</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="c : ${consultas}">
+
+                    <td th:text="${#temporals.format(c.dataHora, 'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td th:text="${c.paciente.nome}"></td>
+
+                    <td th:text="${c.medico.nome}"></td>
+
+                    <td th:text="${c.medico.especialidade}"></td>
+					
+					<td>
+
+					    <span th:if="${c.dataHoraVolta != null}"
+					          th:text="${#temporals.format(c.dataHoraVolta,'dd/MM/yyyy HH:mm')}">
+					    </span>
+
+					    <span th:if="${c.dataHoraVolta == null}"
+					          class="text-muted">
+					        —
+					    </span>
+
+					</td>
+
+                    <td class="text-center">
+
+                        <a th:href="@{/consultas/editar/{codigo}(codigo=${c.codigo})}"
+                           class="btn btn-warning btn-sm">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </a>
+
+                        <a th:href="@{/consultas/excluir/{codigo}(codigo=${c.codigo})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Deseja excluir esta consulta?')">
+
+                            <i class="bi bi-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

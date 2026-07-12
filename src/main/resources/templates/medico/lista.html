@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Médicos | Clínica Vida+</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+	
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold">
+                Gerenciamento de Médicos
+            </h2>
+
+            <p class="text-secondary">
+                Lista de médicos cadastrados.
+            </p>
+
+        </div>
+
+        <a th:href="@{/medicos/novo}"
+           class="btn btn-primary">
+
+            <i class="bi bi-person-plus-fill"></i>
+
+            Novo Médico
+
+        </a>
+
+    </div>
+
+    <!-- ALERTAS -->
+
+    <div th:if="${sucesso}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <span th:text="${sucesso}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"></button>
+
+    </div>
+
+    <div th:if="${erro}"
+         class="alert alert-danger alert-dismissible fade show">
+
+        <span th:text="${erro}"></span>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"></button>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <div class="mb-3">
+
+                <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Pesquisar médico...">
+
+            </div>
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-primary">
+
+                <tr>
+
+                    <th>CRM</th>
+
+                    <th>Nome</th>
+
+                    <th>Especialidade</th>
+
+                    <th>Contato</th>
+
+                    <th class="text-center">
+                        Ações
+                    </th>
+
+                </tr>
+
+                </thead>
+
+                <tbody th:if="${!#lists.isEmpty(medicos)}">
+
+                <tr th:each="medico : ${medicos}">
+
+                    <td th:text="${medico.crm}"></td>
+
+                    <td th:text="${medico.nome}"></td>
+
+                    <td th:text="${medico.especialidade}"></td>
+
+                    <td th:text="${medico.contato}"></td>
+
+                    <td class="text-center">
+
+                        <a
+                                th:href="@{/medicos/editar/{crm}(crm=${medico.crm})}"
+                                class="btn btn-warning btn-sm">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </a>
+
+                        <a
+                                th:href="@{/medicos/excluir/{crm}(crm=${medico.crm})}"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Deseja realmente excluir este médico?')">
+
+                            <i class="bi bi-trash-fill"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+                <tbody th:if="${#lists.isEmpty(medicos)}">
+
+                <tr>
+
+                    <td colspan="5"
+                        class="text-center text-secondary py-4">
+
+                        Nenhum médico cadastrado.
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
